@@ -152,8 +152,8 @@ CREATE TABLE IF NOT EXISTS Devices (
            'PENDING',
             'ACTIVE',
              'MAINTENANCE',
-              'SUSPENDED'
-               'DECOMMISONED'
+              'SUSPENDED',
+               'DECOMMISSIONED'
         )),
 
   registered_at TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP
@@ -223,6 +223,7 @@ CREATE TABLE IF NOT EXISTS Heartbeats (
      CHECK(cpu_pct BETWEEN 0 AND 100),
 
   memory_pct DECIMAL(5,2)
+     CONSTRAINT heartbeats_memory_pct_check
      CHECK(memory_pct BETWEEN 0 AND 100),
  
   temperature_c DECIMAL(5,2)
